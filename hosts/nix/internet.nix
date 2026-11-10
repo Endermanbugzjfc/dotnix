@@ -18,6 +18,7 @@
   ];
 
   programs.proton-vpn = {
+    cli.enable = true;
     gui.enable = true;
     protonProtocols.enable = true;
     splitTunneling.enable = false;
