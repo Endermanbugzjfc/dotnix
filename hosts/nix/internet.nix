@@ -1,12 +1,33 @@
 # Network services, web browsers...
 
 { pkgs, pkgs-protonvpn, inputs, ... }: {
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = let
+    pvpn = pkgs.writeShellScriptBin "pvpn" ''
+      # Auto VPN reconnection.
+      [[ "$#" != "1" ]] && echo "Enter one city name" && exit 1
+
+      if [[ $(timeout 3s protonvpn status | grep -i disconnected) ]]; then
+        protonvpn connect --city "$1"
+      else
+
+        [[ ! $(nmcli g | grep -qi disconnected) ]] && nmtui
+
+        protonvpn disconnect
+        $0 "$@"
+      fi
+    '';
+    pvpn-prompt = pkgs.writeShellScriptBin "pvpn-prompt" ''
+      bash -c 'read -e -i "pvpn Sydney & disown" -p "$ " cmd && eval "$cmd"; exec bash';
+    '';
+  in (with pkgs; [
     unixtools.ifconfig
     openvpn
     sshfs
 
     rustdesk-flutter
+  ]) ++ [
+    pvpn
+    pvpn-prompt
   ];
 
   imports = let

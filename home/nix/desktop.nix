@@ -11,23 +11,16 @@
   column_width = golden_reciprocal;
 in {
   home.packages = let
-    packages = with pkgs; [
+    packages = (with pkgs; [
       pyprland
 
       wayscriber # Annotation tool
 
-      upsidedown
-      nodim
-
       hyprpicker
       waypaper
       hyprshot
-      smart-hyprshot
-      pvpn-prompt
 
       hyprland-qt-support
-      hyprqt6engine
-      # marble-shell
 
       vlc
 
@@ -39,6 +32,11 @@ in {
 
       qalculate-gtk
       termdown
+    ]) ++ [
+      upsidedown
+      nodim
+      smart-hyprshot
+      hyprqt6engine
     ];
 
     upsidedown = pkgs.writeShellScriptBin "upsidedown" ''
@@ -73,9 +71,6 @@ in {
       trap restore EXIT
 
       hyprshot "$@"
-    '';
-    pvpn-prompt = pkgs.writeShellScriptBin "pvpn-prompt" ''
-      bash -c 'read -e -i "protonvpn connect --city Sydney & disown" -p "$ " cmd && eval "$cmd"; exec bash';
     '';
 
     hyprqt6engine = inputs.hyprqt6engine.packages.${pkgs.stdenv.hostPlatform.system}.default;
