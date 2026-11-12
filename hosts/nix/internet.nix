@@ -4,7 +4,9 @@
   environment.systemPackages = let
     pvpn = pkgs.writeShellScriptBin "pvpn" ''
       # Auto VPN reconnection.
-      [[ "$#" != "1" ]] && echo "Enter one city name" && exit 1
+      [[ "$#" != "1" ]] && echo "Enter one city name or - to disconnect" && exit 1
+
+      [[ "$1" == "-" ]] && (protonvpn disconnect; exit)
 
       if [[ $(timeout 3s protonvpn status | grep -i disconnected) ]]; then
         protonvpn connect --city "$1"
