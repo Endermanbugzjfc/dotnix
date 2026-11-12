@@ -1,6 +1,6 @@
 # Desktop experience.
 
-{ lib, pkgs, inputs, ... }: {
+{ lib, pkgs, ... }: {
 
   imports = [
     ../common/features/enable-hyprland.nix
@@ -9,12 +9,15 @@
   environment.systemPackages = with pkgs; [
     activate-linux
     nwg-look
+    ghostscript
   ];
   fonts.packages = with pkgs; [
     font-awesome
     nerd-fonts.noto
     source-han-sans
   ];
+  fonts.enableGhostscriptFonts = true;
+
   # systemd.sleep.extraConfig = ''
   #     AllowHybridSleep=no
   #     AllowSuspendThenHibernate=yes
