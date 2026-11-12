@@ -45,6 +45,7 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-monitored.url = "github:ners/nix-monitored";
     nixche.url = "github:ezjfc/nixche";
 
     # stylix = {

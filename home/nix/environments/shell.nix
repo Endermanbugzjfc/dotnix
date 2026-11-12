@@ -149,12 +149,10 @@
     enableBashIntegration = true;
     enableNushellIntegration = true;
   };
-
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;
     enableNushellIntegration = true;
   };
   programs.direnv.nix-direnv.enable = true;
-};
-}
+}; }
