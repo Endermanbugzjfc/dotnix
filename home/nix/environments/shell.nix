@@ -48,6 +48,7 @@
   programs.nushell = {
     enable = true;
 
+    loadSessionVariables = true;
     settings.edit_mode = "vi";
     settings.history.file_format = "sqlite";
     settings.history.isolation = true;
