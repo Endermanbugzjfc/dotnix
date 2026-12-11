@@ -1,5 +1,5 @@
 # Plover, Obsidian Notes, WPS, OnlyOffice
-{ pkgs, pkgs-25_05, inputs, ... }: {
+{ pkgs, pkgs-25_05, inputs, system, ... }: {
   imports = [
     inputs.plover.homeManagerModules.plover
   ];
@@ -26,6 +26,6 @@
   };
 
   programs.plover.enable = true;
-  programs.plover.package = inputs.plover.packages."x86_64-linux".plover.withPlugins (ps: with ps; [
+  programs.plover.package = inputs.plover.packages.${system}.plover.withPlugins (ps: with ps; [
   ]);
 }

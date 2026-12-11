@@ -71,6 +71,9 @@
     binary-ninja.inputs.nixpkgs.follows = "nixpkgs";
 
     codex-cli.url = "github:sadjow/codex-cli-nix";
+
+    rm-pad.url = "github:Endermanbugzjfc/rm-pad/pr-merge-tests/2026-09-07";
+    rm-pad.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = {
@@ -89,7 +92,7 @@
         config.allowUnfreePredicate = (_: true);
       };
     in {
-      inherit inputs outputs;
+      inherit inputs outputs system;
 
       pkgs-25_05 = import inputs.nixpkgs-25_05 importOpts;
       pkgs-26_05 = import inputs.nixpkgs-26_05 importOpts;

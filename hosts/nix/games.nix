@@ -1,9 +1,11 @@
-{ pkgs, pkgs-26_05, ... }: {
-  environment.systemPackages = with pkgs; [
+{ pkgs, pkgs-26_05, inputs, system, ... }: {
+  environment.systemPackages = (with pkgs; [
     (osu-lazer-bin.override { nativeWayland = true; })
 
     prismlauncher
     pkgs-26_05.mindustry-wayland
+  ]) ++ [
+    inputs.rm-pad.packages.${system}.rm-pad
   ];
 
   hardware.opentabletdriver.enable = true;
