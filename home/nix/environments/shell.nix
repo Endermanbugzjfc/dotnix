@@ -79,7 +79,8 @@
         fg
         backspaceAlwaysDelete
       ];
-    in keybindings;
+    in lib.hm.nushell.mkNushellInline
+      "(config default).keybindings ++ ${lib.hm.nushell.toNushell { } keybindings}";
     shellAliases = {
       please = "sudo";
       fg = "job unfreeze";
